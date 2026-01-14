@@ -1,0 +1,29 @@
+
+services:  
+  private-box:  
+    image: busybox
+    command: sh
+    tty: true
+    networks: 
+      - private-net  
+  
+  public-box:  
+    image: busybox 
+    command: sh
+    tty: true  
+    networks:  
+      - public-net
+  
+  app-box:  
+    image: busybox  
+    command: sh
+    tty: true
+    networks:  
+      - private-net
+      - public-net
+
+networks:  
+  private-net:
+  public-net:
+
+
